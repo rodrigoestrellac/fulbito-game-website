@@ -31,6 +31,13 @@ Windows y Mac se suben con butler (`game-unity/tools/pack_release.ps1 -Itch rodr
 Android va por la prueba de Play (`probar/`) y el navegador es https://jugar.fulbito.futbol/.
 Publicar una versión nueva en la web = cambiar `VERSION` en `js/releases.js` y las dos
 `data-rel="version"` de `index.html` (`build_assets.py` → `auditar_release` lo controla).
+**Desde el 15-nov-2026 Windows baja de Microsoft Store**
+(https://apps.microsoft.com/detail/9PC10NTNB83G, constante `STORE` en `js/releases.js`): es un
+link fijo, no sale de ninguna API. El paquete de la tienda no muestra el cartel de SmartScreen y
+se actualiza solo. La web ya no ofrece instalador `.exe`; el zip de itch queda como fila secundaria
+(«Windows portable») y la explicación del cartel azul vive sólo en su paso (`#paso-zip`, plegado).
+Publicar una versión nueva implica subirla también a la tienda: si la tienda se queda atrás, el
+número `VERSION` de la web miente para Windows.
 Los releases de GitHub quedaron como histórico (hasta M293) y sólo alimentan el contador
 de descargas. Lo que sigue en esta sección es el proceso VIEJO, por si se vuelve a GitHub.
 
@@ -791,6 +798,9 @@ cargar dejan de existir.
 |---|---|---|
 | `descarga` | click en cualquier `a[href*="/releases/"]` | `tipo` (`win-setup`/`win-zip`/`mac`/`checksums`/`generico`), `desde` (`hero`/`marcador`/`lista`/`otro`), `archivo` |
 | `cta_inline` | click en cualquier `a[href="#descargar"]` | `desde` = el `<h2>` de la sección donde está el botón, o `pie` |
+
+(Desde M299 el selector de `descarga` son los links a itch, a jugar.fulbito.futbol y a `probar/`, y
+desde el 15-nov-2026 también a `apps.microsoft.com`; `tipo` vale `web`/`store`/`itch`/`android`.)
 
 `cta_inline` es lo que dice **cuál de los dos tramos convence**: hay un botón al final de
 LOS EQUIPOS y otro al final de MODOS.

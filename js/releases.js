@@ -2,7 +2,11 @@
    9-nov-2026 (M299): LAS DESCARGAS SON DE ITCH.IO. Antes salían del último release de GitHub de este repo, y
    ese release se quedó en M293 mientras el juego seguía (itch tenía M299): quien bajaba desde la web se
    llevaba una versión que ya no encontraba servidor online. Rodrigo eligió un solo lugar de descarga.
-   · Windows y Mac → la página de itch (butler sube los canales `windows` y `mac`; itch ofrece el de tu sistema).
+   · Windows → MICROSOFT STORE (15-nov-2026). El link es FIJO (`STORE`, id de producto 9PC10NTNB83G): no sale
+     de ninguna API ni de un release. El paquete de la tienda no dispara el cartel de SmartScreen que asustaba
+     a quien instalaba, y se actualiza solo. Ya no se ofrece instalador .exe. El zip de itch queda como opción
+     secundaria («portable»), y el cartel azul se explica sólo ahí (#paso-zip).
+   · Mac → la página de itch (butler sube los canales `windows` y `mac`; itch ofrece el de tu sistema).
    · Android → la prueba de Google Play (probar/).
    · Navegador → jugar.fulbito.futbol.
    ⚠️ `VERSION` se actualiza A MANO al publicar en itch (es sólo el número que muestra la página; los
@@ -10,6 +14,7 @@
    El contador de descargas sigue saliendo de los releases VIEJOS de GitHub (el histórico real). */
 
 const VERSION = 'M302';
+const STORE = 'https://apps.microsoft.com/detail/9PC10NTNB83G';   // Windows: fijo, no depende de ningún release
 const ITCH = 'https://rodrigoestrellac.itch.io/fulbito';
 const JUGAR = 'https://jugar.fulbito.futbol/';
 const REPO = 'rodrigoestrellac/fulbito-game-website';   // sólo para el contador histórico
@@ -34,7 +39,7 @@ function pintar() {
   const cta = so === 'android' ? { href: 'probar/', largo: 'Probalo en Android', corto: 'Probar', peso: 'Google Play' }
             : so === 'ios'     ? { href: JUGAR, largo: 'Jugar en el iPad', corto: 'Jugar', peso: 'en el navegador' }
             : so === 'mac'     ? { href: ITCH, largo: 'Descargar para macOS', corto: 'Descargar', peso: 'itch.io' }
-            :                    { href: ITCH, largo: 'Descargar para Windows', corto: 'Descargar', peso: 'itch.io' };
+            :                    { href: STORE, largo: 'Descargar para Windows', corto: 'Descargar', peso: 'Microsoft Store' };
   document.querySelectorAll('[data-rel="cta"]').forEach((el) => {
     el.href = cta.href;
     el.removeAttribute('aria-disabled');
@@ -51,17 +56,18 @@ function pintar() {
   if (lista) {
     const filas = [
       { so: 'Navegador', que: 'Sin instalar nada: abrilo en la PC, la Mac, el iPad o el celular y jugá. Bajado se juega mejor, sobre todo en Windows.', href: JUGAR, boton: 'Jugar ahora' },
-      { so: 'Windows', que: 'En itch.io: bajás el zip, lo descomprimís y abrís <em>Fulbito.exe</em>. Con la app de itch se actualiza solo.', href: ITCH, boton: 'Descargar' },
-      { so: 'macOS', que: '<em>Beta</em>, en itch.io. La primera vez macOS lo bloquea y hay que habilitarlo una sola vez: <a href="#paso-mac">mirá cómo</a>.', href: ITCH, boton: 'Descargar' },
-      { so: 'Android', que: 'En prueba en Google Play: sumate como tester en dos pasos y te llegan las actualizaciones solas. Se juega con los dedos o con un joystick Bluetooth.', href: 'probar/', boton: 'Probarlo' },
+      { so: 'Windows', de: 'win', que: 'En <em>Microsoft Store</em>: se instala desde la tienda de Windows, sin cartel de advertencia, y se actualiza solo.', href: STORE, boton: 'Microsoft Store' },
+      { so: 'Windows portable', de: 'win', que: 'Sin instalar: bajás el zip de itch.io, lo descomprimís y abrís <em>Fulbito.exe</em>. Windows te va a mostrar un cartel azul: <a href="#paso-zip">mirá cómo pasarlo</a>.', href: ITCH, boton: 'Bajar el zip', clase: ' btn--fantasma' },
+      { so: 'macOS', de: 'mac', que: '<em>Beta</em>, en itch.io. La primera vez macOS lo bloquea y hay que habilitarlo una sola vez: <a href="#paso-mac">mirá cómo</a>.', href: ITCH, boton: 'Descargar' },
+      { so: 'Android', de: 'android', que: 'En prueba en Google Play: sumate como tester en dos pasos y te llegan las actualizaciones solas. Se juega con los dedos o con un joystick Bluetooth.', href: 'probar/', boton: 'Probarlo' },
     ];
-    /* la fila del sistema de quien mira va justo después del navegador */
-    const deSO = { win: 'Windows', mac: 'macOS', android: 'Android' }[so];
-    const resto = filas.slice(1).sort((a, b) => (b.so === deSO) - (a.so === deSO));
+    /* las filas del sistema de quien mira van justo después del navegador (el sort es estable:
+       en Windows la tienda queda arriba del zip) */
+    const resto = filas.slice(1).sort((a, b) => (b.de === so) - (a.de === so));
     lista.innerHTML = [filas[0], ...resto].map((f) => `<div class="bajada-item">
         <span class="bajada-item__so">${f.so}</span>
         <span class="bajada-item__meta">${f.que}</span>
-        <a class="btn btn--chico" href="${f.href}">${f.boton}</a>
+        <a class="btn btn--chico${f.clase || ''}" href="${f.href}">${f.boton}</a>
       </div>`).join('');
   }
 }
@@ -75,11 +81,14 @@ function abrirSegunSO() {
   });
 }
 
-/* El «mirá cómo» de la fila de Mac salta a #paso-mac: si ese paso está plegado, se abre antes de saltar. */
+/* Los «mirá cómo» de las filas de Mac y del zip saltan a #paso-mac y #paso-zip: si el paso está plegado,
+   se abre antes de saltar. */
 function abrirAlSaltar() {
   const abrir = (id) => {
     const destino = id && document.getElementById(id);
-    const d = destino && (destino.matches('details') ? destino : destino.querySelector('details'));
+    /* `:scope >`: sólo el plegable PROPIO del destino. Con `querySelector('details')` a secas, entrar por
+       #descargar (todos los CTA del medio) abría el primer plegable de la sección, que ahora es el del zip. */
+    const d = destino && (destino.matches('details') ? destino : destino.querySelector(':scope > details'));
     if (d) d.open = true;
   };
   document.addEventListener('click', (ev) => {
@@ -139,14 +148,15 @@ function medirDescargas() {
       gtag('event', 'ver_gameplay', { desde: 'gol' });
       return;
     }
-    const a = ev.target.closest?.('a[href*="itch.io"], a[href*="jugar.fulbito.futbol"], a[href^="probar/"]');
+    const a = ev.target.closest?.('a[href*="apps.microsoft.com"], a[href*="itch.io"], a[href*="jugar.fulbito.futbol"], a[href^="probar/"]');
     if (!a) return;
     const donde = a.closest('.marcador') ? 'marcador'
                 : a.closest('.hero') ? 'hero'
                 : a.closest('[data-rel="lista"]') ? 'lista'
                 : 'otro';
     gtag('event', 'descarga', {
-      tipo: a.href.includes('jugar.fulbito.futbol') ? 'web' : a.href.includes('itch.io') ? 'itch' : 'android',
+      tipo: a.href.includes('jugar.fulbito.futbol') ? 'web' : a.href.includes('apps.microsoft.com') ? 'store'
+          : a.href.includes('itch.io') ? 'itch' : 'android',
       desde: donde,
       so: detectarSO(),
     });

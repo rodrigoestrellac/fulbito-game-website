@@ -65,7 +65,7 @@
 </script>
 
 <link rel="stylesheet" href="css/variables.css">
-<link rel="stylesheet" href="css/site.css?v=300">
+<link rel="stylesheet" href="css/site.css?v=303">
 </head>
 <body>
 
@@ -78,7 +78,7 @@
     Fulbito
   </a>
   <span class="marcador__reloj" data-reloj aria-hidden="true">0'</span>
-  <a class="btn btn--chico marcador__cta" href="https://rodrigoestrellac.itch.io/fulbito" data-rel="cta" data-corto="1">
+  <a class="btn btn--chico marcador__cta" href="https://apps.microsoft.com/detail/9PC10NTNB83G" data-rel="cta" data-corto="1">
     <span data-rel="cta-texto">Descargar</span>
   </a>
 </header>
@@ -103,10 +103,10 @@
       pantalla u <b>online</b>, de la PC al celular.</p>
 
     <div class="hero__acciones">
-      <a class="btn btn--grande" href="https://rodrigoestrellac.itch.io/fulbito" data-rel="cta">
+      <a class="btn btn--grande" href="https://apps.microsoft.com/detail/9PC10NTNB83G" data-rel="cta">
         <span data-rel="cta-texto">Descargar</span>
         <span aria-hidden="true">·</span>
-        <span data-rel="cta-peso">itch.io</span>
+        <span data-rel="cta-peso">Microsoft Store</span>
       </a>
       <!-- 9-nov-2026 (M299): la versión web vive en jugar.fulbito.futbol (PLAN_WEB_NAVEGADOR de game-unity) -->
       <a class="btn btn--grande btn--fantasma" href="https://jugar.fulbito.futbol/" data-rel="jugar">
@@ -1186,8 +1186,9 @@
       </div>
 
       <div class="descargas rev" data-rel="lista">
-        <!-- releases.js reemplaza esto con los assets del último release (links
-             directos + tamaños). Lo de acá abajo es el camino sin JS. -->
+        <!-- releases.js reescribe esta lista (mismas filas, con las del sistema de quien
+             mira primero). Lo de acá abajo es el camino sin JS. Windows va a Microsoft Store
+             (link fijo); el zip de itch queda de opción secundaria. -->
         <div class="bajada-item">
           <span class="bajada-item__so">Navegador</span>
           <span class="bajada-item__meta">Sin instalar nada: abrilo en la PC, la Mac, el iPad o el celular y jugá. Bajado se juega mejor, sobre todo en Windows.</span>
@@ -1195,13 +1196,13 @@
         </div>
         <div class="bajada-item">
           <span class="bajada-item__so">Windows</span>
-          <span class="bajada-item__meta">Instalador. Se instala solo, sin permisos de administrador.</span>
-          <a class="btn btn--chico" href="https://rodrigoestrellac.itch.io/fulbito">Descargar</a>
+          <span class="bajada-item__meta">En <em>Microsoft Store</em>: se instala desde la tienda de Windows, sin cartel de advertencia, y se actualiza solo.</span>
+          <a class="btn btn--chico" href="https://apps.microsoft.com/detail/9PC10NTNB83G">Microsoft Store</a>
         </div>
         <div class="bajada-item">
-          <span class="bajada-item__so">Windows</span>
-          <span class="bajada-item__meta">Portable. Lo descomprimís y ejecutás <em>Fulbito.exe</em>. Sirve si la PC no te deja instalar nada.</span>
-          <a class="btn btn--chico" href="https://rodrigoestrellac.itch.io/fulbito">Descargar</a>
+          <span class="bajada-item__so">Windows portable</span>
+          <span class="bajada-item__meta">Sin instalar: bajás el zip de itch.io, lo descomprimís y abrís <em>Fulbito.exe</em>. Windows te va a mostrar un cartel azul: <a href="#paso-zip">mirá cómo pasarlo</a>.</span>
+          <a class="btn btn--chico btn--fantasma" href="https://rodrigoestrellac.itch.io/fulbito">Bajar el zip</a>
         </div>
         <div class="bajada-item">
           <span class="bajada-item__so">macOS</span>
@@ -1225,16 +1226,20 @@
       </div>
 
       <!-- 29-oct-2026: cada paso es un <details> y se abre el del sistema de quien
-           mira (releases.js, abrirSegunSO). Sin JS queda abierto el de Windows. El paso
-           de Mac sólo ya medía 833 px de mobile: leerlo entero desde Windows no suma. -->
+           mira (releases.js, abrirSegunSO). El paso de Mac sólo ya medía 833 px de mobile:
+           leerlo entero desde Windows no suma.
+           15-nov-2026: el cartel de SmartScreen es SÓLO del zip (Windows va por Microsoft
+           Store, que no lo muestra). Por eso ese paso no lleva data-so y arranca plegado:
+           lo abre el «mirá cómo pasarlo» de la fila del zip (#paso-zip). -->
       <ol class="pasos rev">
-        <li>
-          <details class="plegable" data-so="win" open>
-          <summary><h3>Windows te va a decir que te protegió</h3></summary>
-          <p>Al abrir <em>Fulbito.exe</em> puede aparecer una pantalla azul que dice «Windows protegió tu PC».
-            Es normal: pasa con todo programa que no está firmado con un certificado digital, que
-            cuesta unos cuantos dólares por año. Tocá <span class="tecla">Más información</span> y
-            después <span class="tecla">Ejecutar de todas formas</span>.</p>
+        <li id="paso-zip">
+          <details class="plegable">
+          <summary><h3>Si bajaste el zip, Windows te va a decir que te protegió</h3></summary>
+          <p>Pasa sólo con la versión portable. Al abrir <em>Fulbito.exe</em> puede aparecer una pantalla
+            azul que dice «Windows protegió tu PC». Es normal: le pasa a todo programa bajado de
+            internet que no viene de la tienda. Tocá <span class="tecla">Más información</span> y
+            después <span class="tecla">Ejecutar de todas formas</span>. Si lo instalás desde
+            Microsoft Store, ese cartel no aparece.</p>
           </details>
         </li>
         <li id="paso-mac">
@@ -1321,6 +1326,7 @@
     </div>
     <ul class="pie__links">
       <li><a href="#descargar">Descargar Fulbito</a></li>
+      <li><a href="https://apps.microsoft.com/detail/9PC10NTNB83G">El juego en Microsoft Store</a></li>
       <li><a href="https://rodrigoestrellac.itch.io/fulbito">El juego en itch.io</a></li>
       <li><a href="https://fulbito.futbol">Fulbito, la app para tu grupo</a></li>
       <li><a href="privacidad/">Política de privacidad</a></li>
@@ -1329,7 +1335,7 @@
   </div>
 </footer>
 
-<script src="js/releases.js?v=302"></script>
+<script src="js/releases.js?v=303"></script>
 <script src="js/main.js?v=286"></script>
 <!-- módulo a propósito: aísla el scope (main.js ya declara menosMovimiento) -->
 <script src="js/equipos.js" type="module"></script>
