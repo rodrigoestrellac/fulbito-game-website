@@ -174,6 +174,17 @@ APROBADOS = {
     # 3-nov-2026 — EL GALGO (M286, IL DIAVOLO ROSSONERO), mismo chequeo: kit magenta liso, short blanco,
     # sin escudo, sin sponsor y sin numero.
     "kaka",
+    # 22-nov-2026 — los CINCO de LOS ÚLTIMOS SAMURÁI (M294), que el juego tenía y la web nunca aprobó (la
+    # pizarra los mostraba con el id pelado), y los CUARENTA Y SIETE de M317 (avatar procedural).
+    # `render_check_front.py` + contact sheet + zoom al torso: kit magenta liso, short blanco, sin escudo, sin
+    # sponsor y sin numero; los guantes de los nueve arqueros lisos con puño de color, sin logo.
+    "reverencia", "trespulmones", "sonny", "cuello", "moto",
+    "pechito", "heyjude", "delacasa", "polaco", "cuartogol", "gerente", "ganso", "pedaleador", "orei",
+    "arrorro", "bajito", "guarani", "pernambuco", "sereno", "animal", "promesa", "cabezon", "todoterreno",
+    "gordito", "pipi", "pocho", "boedo", "candado", "chapu", "incansable", "brujo", "goleadoramerica",
+    "cincocopas", "dieciocho", "saltamontes", "escurridizo", "voltereta", "guisante", "bulldog",
+    "carrilero", "reyarturo", "mago", "maravilla", "bambam",
+    "tranquera", "arqrey", "atajapenales", "sanmarcos", "eterno", "manosplata", "rulitos", "bicampeon",
 }
 
 # el archivo de captura cuando NO se llama como el id del juego
@@ -255,6 +266,12 @@ def roster_del_juego():
     ids += gks
     bloque = re.search(r"NombreDe\(string id\).*?\n    \};", txt, re.S).group(0)
     nombres = dict(re.findall(r'"([a-z0-9_]+)"\s*=>\s*"([^"]+)"', bloque))
+    # ⚠️ M317 — `NombreDe` delega en `NombreDe317(id)` (`Nombre317`, en MatchTuning317.cs) para los 47 nuevos.
+    # Sin leer esos switches la pizarra publicaba el id pelado («Arqrey al arco»). Se leen todos los
+    # `static string Nombre<algo>(string id) => id switch { ... }` de los partial; manda el de `NombreDe`.
+    for m in re.finditer(r"static string Nombre\w*\(string id\) => id switch\s*\{(.*?)\};", txt, re.S):
+        for i, n in re.findall(r'"([a-z0-9_]+)"\s*=>\s*"([^"]+)"', _sin_comentarios(m.group(1))):
+            nombres.setdefault(i, n)
     out, sin_aprobar, choques = [], [], []
     for i in ids:
         if i not in APROBADOS:
@@ -343,7 +360,22 @@ def firmas_del_juego():
     la tienda). Se leen los dos para que un renglón olvidado en el viejo no se pierda."""
     txt = "".join(open(f, encoding="utf-8-sig").read() for f in (
         MATCHDIRECTOR, MATCHDIRECTOR.replace("MatchDirector.cs", "MatchDirectorFirmas287.cs")))
-    return dict(re.findall(r'"([a-z0-9_]+)"\s*=>\s*"([^"]+) \(F\)"', txt))
+    firmas = dict(re.findall(r'"([a-z0-9_]+)"\s*=>\s*"([^"]+) \(F\)"', txt))
+    # ⚠️ M294/M317 — LA FIRMA PRESTADA. El juego resuelve `FirmaHud(PoderDe(id))`, y `PoderDe` le devuelve
+    # al que comparte firma el id del DUEÑO (`PoderPrestado294`, `PoderPrestado317`, ...). Tres SAMURÁI
+    # (reverencia, trespulmones, sonny) no tienen renglón propio en el switch: en el juego salen bien y acá
+    # quedaban "sin firma". Se replica el préstamo leyendo esos switches, nunca copiándolos.
+    import glob as _glob
+    carpeta = os.path.dirname(MATCHDIRECTOR)
+    for f in sorted(_glob.glob(os.path.join(carpeta, "MatchTuning*.cs"))):
+        src = open(f, encoding="utf-8-sig").read()
+        for m in re.finditer(r"static string PoderPrestado\w*\(string id\) => id switch\s*\{(.*?)\};",
+                             src, re.S):
+            for i, dueno in re.findall(r'"([a-z0-9_]+)"\s*=>\s*"([a-z0-9_]+)"',
+                                       _sin_comentarios(m.group(1))):
+                if i not in firmas and dueno in firmas:
+                    firmas[i] = firmas[dueno]
+    return firmas
 
 
 def build_roster_json():
@@ -634,6 +666,13 @@ ESCUDOS_APROBADOS = {
     # 10-nov-2026 — `lunatico` (ATLÉTICO LUNÁTICO, M302), mirado con zoom: una medialuna gris con cráteres y un
     # cohete rojo y blanco despegando, sobre azul noche con borde plateado. Sin texto ni escudo registrado.
     "lunatico",
+    # 22-nov-2026 — los OCHO de M317, mirados con zoom sobre `Resources/Escudos/<slug>.png`: `colmena` una abeja
+    # sobre panal en amarillo y negro; `peixe` un pez con corona sobre olas, negro y blanco; `scratchold` una
+    # pelota de cuero entre laureles con tres estrellas, amarillo con franja azul; `verdao` la cara de un chancho
+    # verde; `cuervo` un cuervo sobre bastones azul y rojo; `leonplata` una cabeza de león plateada sobre bastones
+    # rojo y blanco; `taco` un taco con cara y penacho sobre verde; `andino` un cóndor delante de una cordillera,
+    # azul y rojo. Ninguno lleva texto, siglas ni reproduce un escudo registrado (el concepto, no la marca).
+    "colmena", "peixe", "scratchold", "verdao", "cuervo", "leonplata", "taco", "andino",
 }
 
 ESCUDO_OUT = 256    # los PNG fuente son 256×256; se convierten sin escalar
@@ -1330,6 +1369,10 @@ SHOTS = [
     # por el bote de pintura de Pinturicchio»).
     ("web_poder_la-pintura", "poder-la-pintura"),
     ("web_poder_la-bomba", "poder-la-bomba"),
+    # 22-nov-2026 — EL SOMBRERO de O REI (M317), de la ráfaga del build de Windows M317 (FULBITO_RAFAGA_SOLO=orei,
+    # FULBITO_RAFAGA_VICTIMA=1, FULBITO_CAMARA=media, PEIXE PRAIANO vs LA COLMENA): `firma_orei_01_1`, la pelota
+    # pasándole por arriba al rival, recortada a 960×540. La fuente vive en la carpeta del hito.
+    (os.path.join("m317", "web", "web_poder_el-sombrero"), "poder-el-sombrero"),
     # M172 — la caja sorpresa en el círculo central, los dos equipos alrededor.
     # Sale de `PocSimCajas.FotoCajas` (foto ESCENIFICADA de los props, no un
     # frame de sim): los jugadores están en poses de idle, no en T-pose, así

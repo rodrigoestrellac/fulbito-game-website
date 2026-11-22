@@ -509,6 +509,12 @@ entera del juego, con el mismo contrato que el álbum:
   nada: la página se ve perfecta, sólo dice cosas falsas. **El texto de una tarjeta
   envejece igual que un número, y a mano no se nota.**
 
+⚠️ **M317 (22-nov-2026): los nombres y las firmas también viven en partials.** `NombreDe` delega en
+`NombreDe317` (`Nombre317`, MatchTuning317.cs) y la firma de los que la comparten sale de
+`PoderDe` → `PoderPrestado294`/`PoderPrestado317` (el id del dueño). El build lee ahora todos los
+`static string Nombre*(string id) => id switch` y `PoderPrestado*` de los `MatchTuning*.cs`; sin
+eso la pizarra publicaba «Arqrey al arco» y tres SAMURÁI quedaban «sin firma» en roster.json.
+
 Para un equipo nuevo en el juego: correr `build_assets.py`, mirar el escudo nuevo con
 zoom, sumarlo a `ESCUDOS_APROBADOS`, correr `tools/regen_listas.py` y volver a correr el
 build hasta que dé verde (el build dice exactamente qué falta).
