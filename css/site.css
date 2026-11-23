@@ -1386,37 +1386,58 @@ code {
 /* la última sección no necesita el respiro de siempre: abajo está el pie */
 #descargar { padding-bottom: clamp(40px, 5vw, 72px); }
 
-/* Las dos citas de gente que ya lo jugó. Único elemento de confianza de terceros del
-   sitio junto con el contador — y en un juego que se vende como «para jugar entre
-   amigos», una frase real vale más que un párrafo de features.
-   ⚠️ Van SIN nombre a propósito: son textuales de dos personas que lo jugaron, pero no
-   tenemos su permiso ni su nombre de pila anotado. Una atribución inventada convertiría
-   una cita real en un testimonio falso, que es peor que no firmarla. Si aparecen los
-   nombres, van en un <footer> adentro de cada <blockquote>. */
+/* ══ CITAS: los que ya jugaron ══════════════════════════════════════════
+   Único elemento de confianza de terceros del sitio junto con el contador, y en un
+   juego que se vende como «para jugar entre amigos», una frase real vale más que un
+   párrafo de features. Desde el 23-nov-2026 (M319) son una sección propia después de
+   EL GOL, en tarjetas: como dos renglones al lado de las descargas no se notaban.
+   ⚠️ Van SIN nombre a propósito: son textuales de gente que lo jugó, pero no tenemos su
+   permiso ni su nombre de pila anotado. Una atribución inventada convertiría una cita
+   real en un testimonio falso, que es peor que no firmarla. Si aparecen los nombres,
+   van en un <footer> adentro de cada <blockquote>.
+   La comilla grande es «, no “: las tipografías están SUBSETEADAS y ni Oswald ni DM
+   Sans traen U+201C (salía tofu ▯, README § tipografías). La « es Latin-1 y está. */
+.seccion--citas { padding-top: clamp(8px, 2vw, 24px); }
 .citas {
-  display: grid; gap: var(--s4); grid-template-columns: repeat(2, 1fr);
-  margin-top: var(--s6); padding-top: var(--s5);
-  border-top: 1px solid rgba(201, 169, 78, .16);
+  list-style: none; margin: var(--s6) 0 0; padding: 0;
+  display: grid; gap: var(--s4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.citas__rotulo {
-  grid-column: 1 / -1; margin: 0;
-  font-family: var(--display); font-weight: 500;
-  font-size: var(--t-micro); letter-spacing: .22em; text-transform: uppercase;
-  color: var(--oro);
-}
+.citas > li { display: flex; }
 .cita {
-  /* la raya dorada y no una comilla grande: las tipografías del sitio están
-     SUBSETEADAS y ni Oswald ni DM Sans traen U+201C — la comilla curva salía
-     tofu (▯). La raya es además el mismo gesto que usan los efectos de las
-     cajas acá arriba, así que no inventa nada. */
-  margin: 0; padding-left: var(--s3);
-  border-left: 2px solid var(--oro);
-  font-family: var(--tiza); font-size: 1.65rem; line-height: 1.3;
+  position: relative; flex: 1;
+  margin: 0; padding: 78px var(--s4) var(--s5);
+  border-radius: var(--r-lg);
+  background: var(--glass-bg); border: 1px solid var(--glass-borde);
+  border-top: 3px solid var(--oro);
+  box-shadow: var(--sombra-card);
+  font-family: var(--tiza); font-weight: 600;
+  font-size: clamp(1.7rem, 2.1vw, 2rem); line-height: 1.22;
   color: var(--cal);
 }
-@media (max-width: 700px) {
-  .citas { grid-template-columns: 1fr; gap: var(--s5); }
-  .cita { font-size: 1.5rem; }
+.cita::before {
+  content: '«'; position: absolute; top: 14px; left: var(--s4);
+  font-family: var(--display); font-weight: 700; font-size: 4.2rem; line-height: 1;
+  color: var(--oro); opacity: .9;
+}
+/* las cuatro un poco torcidas, como papelitos pegados en la pizarra del DT; quietas
+   (no es animación, así que no depende de prefers-reduced-motion) */
+.citas > li:nth-child(odd) .cita { transform: rotate(-.8deg); }
+.citas > li:nth-child(even) .cita { transform: rotate(.7deg); }
+/* entran en cascada con el reveal de siempre (.rev ya se apaga con reduced-motion) */
+.citas > li:nth-child(2) { transition-delay: .08s; }
+.citas > li:nth-child(3) { transition-delay: .16s; }
+.citas > li:nth-child(4) { transition-delay: .24s; }
+@media (max-width: 1100px) {
+  .citas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .citas { grid-template-columns: 1fr; gap: var(--s4); margin-top: var(--s5); }
+  /* en el teléfono la comilla va al costado y no arriba: apiladas, cuatro tarjetas con
+     la comilla encima medían casi 1.000 px */
+  .cita { font-size: 1.6rem; padding: var(--s4) var(--s4) var(--s4) 66px; }
+  .cita::before { top: 18px; left: 18px; font-size: 3.2rem; }
+  .citas > li:nth-child(n) .cita { transform: none; }
 }
 
 /* Una captura de pantalla del juego, sin recortar a 16:9: son menús, y un menú
@@ -1629,9 +1650,6 @@ code {
 /* MI EQUIPO cierra el catálogo como una liga más (era una sección aparte) */
 .liga--propia { margin-top: var(--s6); }
 .liga--propia > .bajada { margin-top: var(--s3); max-width: 62ch; font-size: 1rem; color: var(--cal-tenue); }
-
-/* en la descarga las citas van justo después de los botones, con su regla arriba */
-.citas--bajar { margin-top: var(--s5); padding-top: var(--s4); }
 
 /* 10-nov-2026 — la tira de pelotas (sección del menú) */
 .pelotas { margin-top: var(--s6); }
