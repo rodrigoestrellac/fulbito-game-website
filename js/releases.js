@@ -4,16 +4,18 @@
    llevaba una versión que ya no encontraba servidor online. Rodrigo eligió un solo lugar de descarga.
    · Windows → MICROSOFT STORE (15-nov-2026). El link es FIJO (`STORE`, id de producto 9PC10NTNB83G): no sale
      de ninguna API ni de un release. El paquete de la tienda no dispara el cartel de SmartScreen que asustaba
-     a quien instalaba, y se actualiza solo. Ya no se ofrece instalador .exe. El zip de itch queda como opción
-     secundaria («portable»), y el cartel azul se explica sólo ahí (#paso-zip).
-   · Mac → la página de itch (butler sube los canales `windows` y `mac`; itch ofrece el de tu sistema).
+     a quien instalaba, y se actualiza solo. Ya no se ofrece instalador .exe.
+     23-nov-2026 (M319): tampoco el zip de itch (Rodrigo: «no hable de zip para windows, que lo mande
+     directamente a la microsoft store»). Se fueron la fila «Windows portable» y su paso #paso-zip.
+   · Mac → la página de itch (el canal `mac`; el build de Mac quedó en M302).
    · Android → la prueba de Google Play (probar/).
    · Navegador → jugar.fulbito.futbol.
-   ⚠️ `VERSION` se actualiza A MANO al publicar en itch (es sólo el número que muestra la página; los
-   botones no dependen de él). La API de itch que dice la versión de un canal pide clave.
+   ⚠️ `VERSION` se actualiza A MANO cuando un envío nuevo queda PUBLICADO en Microsoft Store (es sólo el
+   número que muestra la página; los botones no dependen de él). Es la versión que baja quien viene de
+   Windows, el público principal; la tienda no expone la versión sin clave.
    El contador de descargas sigue saliendo de los releases VIEJOS de GitHub (el histórico real). */
 
-const VERSION = 'M309';
+const VERSION = 'M317';
 const STORE = 'https://apps.microsoft.com/detail/9PC10NTNB83G';   // Windows: fijo, no depende de ningún release
 const ITCH = 'https://rodrigoestrellac.itch.io/fulbito';
 const JUGAR = 'https://jugar.fulbito.futbol/';
@@ -56,13 +58,11 @@ function pintar() {
   if (lista) {
     const filas = [
       { so: 'Navegador', que: 'Sin instalar nada: abrilo en la PC, la Mac, el iPad o el celular y jugá. Bajado se juega mejor, sobre todo en Windows.', href: JUGAR, boton: 'Jugar ahora' },
-      { so: 'Windows', de: 'win', que: 'En <em>Microsoft Store</em>: se instala desde la tienda de Windows, sin cartel de advertencia, y se actualiza solo.', href: STORE, boton: 'Microsoft Store' },
-      { so: 'Windows portable', de: 'win', que: 'Sin instalar: bajás el zip de itch.io, lo descomprimís y abrís <em>Fulbito.exe</em>. Windows te va a mostrar un cartel azul: <a href="#paso-zip">mirá cómo pasarlo</a>.', href: ITCH, boton: 'Bajar el zip', clase: ' btn--fantasma' },
+      { so: 'Windows', de: 'win', que: 'En <em>Microsoft Store</em>: lo instalás con un clic desde la tienda de Windows y se actualiza solo.', href: STORE, boton: 'Descargalo en Microsoft Store' },
       { so: 'macOS', de: 'mac', que: '<em>Beta</em>, en itch.io. La primera vez macOS lo bloquea y hay que habilitarlo una sola vez: <a href="#paso-mac">mirá cómo</a>.', href: ITCH, boton: 'Descargar' },
       { so: 'Android', de: 'android', que: 'En prueba en Google Play: sumate como tester en dos pasos y te llegan las actualizaciones solas. Se juega con los dedos o con un joystick Bluetooth.', href: 'probar/', boton: 'Probarlo' },
     ];
-    /* las filas del sistema de quien mira van justo después del navegador (el sort es estable:
-       en Windows la tienda queda arriba del zip) */
+    /* las filas del sistema de quien mira van justo después del navegador (el sort es estable) */
     const resto = filas.slice(1).sort((a, b) => (b.de === so) - (a.de === so));
     lista.innerHTML = [filas[0], ...resto].map((f) => `<div class="bajada-item">
         <span class="bajada-item__so">${f.so}</span>
@@ -81,13 +81,13 @@ function abrirSegunSO() {
   });
 }
 
-/* Los «mirá cómo» de las filas de Mac y del zip saltan a #paso-mac y #paso-zip: si el paso está plegado,
+/* El «mirá cómo» de la fila de Mac salta a #paso-mac: si el paso está plegado,
    se abre antes de saltar. */
 function abrirAlSaltar() {
   const abrir = (id) => {
     const destino = id && document.getElementById(id);
     /* `:scope >`: sólo el plegable PROPIO del destino. Con `querySelector('details')` a secas, entrar por
-       #descargar (todos los CTA del medio) abría el primer plegable de la sección, que ahora es el del zip. */
+       #descargar (todos los CTA del medio) abría el primer plegable de la sección. */
     const d = destino && (destino.matches('details') ? destino : destino.querySelector(':scope > details'));
     if (d) d.open = true;
   };

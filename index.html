@@ -120,7 +120,7 @@
     </div>
 
     <p class="zocalo">
-      <span class="zocalo__fuerte">Versión <b data-rel="version">M309</b></span>
+      <span class="zocalo__fuerte">Versión <b data-rel="version">M317</b></span>
       <span>Windows <b>+</b> macOS <b>+</b> Android <b>+</b> navegador</span>
       <span>Online <b>PC + Android</b></span>
       <span><b>+180</b> jugadores en <b>+50</b> equipos</span>
@@ -1269,7 +1269,7 @@
              suelto y el <span> se pierden («WINDOWS,macOSY ANDROID») -->
         <p class="minuto"><span>Windows, <span class="sin-mayus">macOS</span> y Android</span></p>
         <h2 id="t-bajar">Es gratis. Bajalo ahora.</h2>
-        <p class="bajada">Versión <strong data-rel="version">M309</strong>, recién salida del horno.
+        <p class="bajada">Versión <strong data-rel="version">M317</strong>, recién salida del horno.
           No pide cuenta, no tiene publicidad y no manda nada a ningún lado. Elegí tu
           sistema y en un rato estás gritando un gol.
           <span data-rel="descargas" hidden></span></p>
@@ -1277,8 +1277,8 @@
 
       <div class="descargas rev" data-rel="lista">
         <!-- releases.js reescribe esta lista (mismas filas, con las del sistema de quien
-             mira primero). Lo de acá abajo es el camino sin JS. Windows va a Microsoft Store
-             (link fijo); el zip de itch queda de opción secundaria. -->
+             mira primero). Lo de acá abajo es el camino sin JS. Windows va SÓLO a Microsoft Store
+             (link fijo). 23-nov-2026 (M319): se sacó el zip de itch para Windows, pedido de Rodrigo. -->
         <div class="bajada-item">
           <span class="bajada-item__so">Navegador</span>
           <span class="bajada-item__meta">Sin instalar nada: abrilo en la PC, la Mac, el iPad o el celular y jugá. Bajado se juega mejor, sobre todo en Windows.</span>
@@ -1286,13 +1286,8 @@
         </div>
         <div class="bajada-item">
           <span class="bajada-item__so">Windows</span>
-          <span class="bajada-item__meta">En <em>Microsoft Store</em>: se instala desde la tienda de Windows, sin cartel de advertencia, y se actualiza solo.</span>
-          <a class="btn btn--chico" href="https://apps.microsoft.com/detail/9PC10NTNB83G">Microsoft Store</a>
-        </div>
-        <div class="bajada-item">
-          <span class="bajada-item__so">Windows portable</span>
-          <span class="bajada-item__meta">Sin instalar: bajás el zip de itch.io, lo descomprimís y abrís <em>Fulbito.exe</em>. Windows te va a mostrar un cartel azul: <a href="#paso-zip">mirá cómo pasarlo</a>.</span>
-          <a class="btn btn--chico btn--fantasma" href="https://rodrigoestrellac.itch.io/fulbito">Bajar el zip</a>
+          <span class="bajada-item__meta">En <em>Microsoft Store</em>: lo instalás con un clic desde la tienda de Windows y se actualiza solo.</span>
+          <a class="btn btn--chico" href="https://apps.microsoft.com/detail/9PC10NTNB83G">Descargalo en Microsoft Store</a>
         </div>
         <div class="bajada-item">
           <span class="bajada-item__so">macOS</span>
@@ -1318,20 +1313,9 @@
       <!-- 29-oct-2026: cada paso es un <details> y se abre el del sistema de quien
            mira (releases.js, abrirSegunSO). El paso de Mac sólo ya medía 833 px de mobile:
            leerlo entero desde Windows no suma.
-           15-nov-2026: el cartel de SmartScreen es SÓLO del zip (Windows va por Microsoft
-           Store, que no lo muestra). Por eso ese paso no lleva data-so y arranca plegado:
-           lo abre el «mirá cómo pasarlo» de la fila del zip (#paso-zip). -->
+           23-nov-2026 (M319): Windows baja sólo de Microsoft Store, así que el paso del zip
+           y del cartel de SmartScreen (#paso-zip) se fue con la fila del zip. -->
       <ol class="pasos rev">
-        <li id="paso-zip">
-          <details class="plegable">
-          <summary><h3>Si bajaste el zip, Windows te va a decir que te protegió</h3></summary>
-          <p>Pasa sólo con la versión portable. Al abrir <em>Fulbito.exe</em> puede aparecer una pantalla
-            azul que dice «Windows protegió tu PC». Es normal: le pasa a todo programa bajado de
-            internet que no viene de la tienda. Tocá <span class="tecla">Más información</span> y
-            después <span class="tecla">Ejecutar de todas formas</span>. Si lo instalás desde
-            Microsoft Store, ese cartel no aparece.</p>
-          </details>
-        </li>
         <li id="paso-mac">
           <details class="plegable" data-so="mac">
           <summary><h3>En Mac, la primera vez hay que habilitarlo (una sola vez)</h3></summary>
@@ -1417,7 +1401,7 @@
     <ul class="pie__links">
       <li><a href="#descargar">Descargar Fulbito</a></li>
       <li><a href="https://apps.microsoft.com/detail/9PC10NTNB83G">El juego en Microsoft Store</a></li>
-      <li><a href="https://rodrigoestrellac.itch.io/fulbito">El juego en itch.io</a></li>
+      <li><a href="https://rodrigoestrellac.itch.io/fulbito">La versión de Mac en itch.io</a></li>
       <li><a href="https://fulbito.futbol">Fulbito, la app para tu grupo</a></li>
       <li><a href="privacidad/">Política de privacidad</a></li>
       <li class="pie__credito">Pelota: modelo 3D «Adidas Teamgeist Ball (Germany 2006)» de Armellino Raffaele, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Texturas editadas.</li>

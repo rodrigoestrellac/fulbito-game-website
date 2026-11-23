@@ -34,10 +34,11 @@ Publicar una versión nueva en la web = cambiar `VERSION` en `js/releases.js` y 
 **Desde el 15-nov-2026 Windows baja de Microsoft Store**
 (https://apps.microsoft.com/detail/9PC10NTNB83G, constante `STORE` en `js/releases.js`): es un
 link fijo, no sale de ninguna API. El paquete de la tienda no muestra el cartel de SmartScreen y
-se actualiza solo. La web ya no ofrece instalador `.exe`; el zip de itch queda como fila secundaria
-(«Windows portable») y la explicación del cartel azul vive sólo en su paso (`#paso-zip`, plegado).
-Publicar una versión nueva implica subirla también a la tienda: si la tienda se queda atrás, el
-número `VERSION` de la web miente para Windows.
+se actualiza solo. La web ya no ofrece instalador `.exe` **ni zip para Windows** (desde el
+23-nov-2026, M319, pedido de Rodrigo: «no hable de zip para windows, que lo mande directamente a la
+microsoft store»): se fueron la fila «Windows portable» y el paso del cartel de SmartScreen
+(`#paso-zip`). itch.io queda sólo para Mac. **`VERSION` sigue a la tienda**: se sube a mano cuando
+un envío nuevo queda PUBLICADO en Microsoft Store (23-nov: M317; el M318 estaba en certificación).
 Los releases de GitHub quedaron como histórico (hasta M293) y sólo alimentan el contador
 de descargas. Lo que sigue en esta sección es el proceso VIEJO, por si se vuelve a GitHub.
 
