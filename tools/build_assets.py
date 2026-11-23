@@ -183,6 +183,8 @@ APROBADOS = {
     "arrorro", "bajito", "guarani", "pernambuco", "sereno", "animal", "promesa", "cabezon", "todoterreno",
     "gordito", "pipi", "pocho", "boedo", "candado", "chapu", "incansable", "brujo", "goleadoramerica",
     "cincocopas", "dieciocho", "saltamontes", "escurridizo", "voltereta", "guisante", "bulldog",
+    # 23-nov-2026 — `reyarturo` re-mirado con la CRESTA de M318 (FBX nuevo del 22-nov 12:12; render en
+    # `captures/m318/web/reyarturo_check_front.png` con FULBITO_CAPS_DIR): kit magenta liso, sin escudo ni sponsor.
     "carrilero", "reyarturo", "mago", "maravilla", "bambam",
     "tranquera", "arqrey", "atajapenales", "sanmarcos", "eterno", "manosplata", "rulitos", "bicampeon",
 }
@@ -536,6 +538,15 @@ SEDES_APROBADAS = {
     # `assets-src/lunarpark_fbx.py`; nombre inventado del juego, juego de palabras con la Luna) y, chiquitos,
     # los trapos y carteles nuestros. Sin sponsors ni estadio real.
     "lunarpark",
+    # 23-nov-2026 — RAPA FÚTBOL (sede 24, M318) y LA PARED AMARILLA (sede 25, M318), del BUILD M318 con
+    # `FULBITO_FOTO_SEDE` + `FULBITO_SEDE` + `FULBITO_HORA=ATARDECER`, cuadro 10 y 8 del vuelo de la entrada
+    # (la órbita de las dos sale ADENTRO de la cancha: no tienen radio en `Mundo268.radios`). Copiadas a
+    # `captures/m318/web/` (ver SEDE_FOTO_DE). Zoom a 2560: RAPA = las tribunas de basalto con los moáis en el
+    # borde, las velas y la canoa de vela (no es un logo); lo legible es el marcador MAG 0-0 FUL y los trapos
+    # AGUANTE / VAMOS / FULBITO / LA BANDA. LA PARED = la tribuna amarilla alta, el techo de panal, los pilones
+    # con tensores y la ciudad; lo legible, el marcador y LA BANDA / FULBITO / AGUANTE / VAMOS. Nombres
+    # inventados, sin sponsors ni estadio real.
+    "rapafutbol", "paredamarilla",
 }
 # de qué toma cada sede su foto.
 # ⚠️ `_web` Y NO `_aerea` (25-ago-2026). Las `_tv` y `_aerea_cruce` están
@@ -579,7 +590,10 @@ SEDE_VISTA_CIUDAD = "_ciudad"
 # 10-nov-2026 — la foto ELEGIDA A MANO de la carpeta de capturas del hito, sin copiarla a `captures/` (la web no
 # escribe en game-unity). MANDA SOBRE `_ciudad` y `_web`. LUNAR PARK: `general` es la toma de TV del vuelo (el
 # cráter con la marquesina, la Tierra y el cohete); la `aerea` es cenital y oscura, la `tierra` es desde la cancha.
-SEDE_FOTO_DE = {"lunarpark": os.path.join("m302_lunar", "general.png")}
+SEDE_FOTO_DE = {"lunarpark": os.path.join("m302_lunar", "general.png"),
+                # 23-nov-2026 — M318: el vuelo de la entrada del build (ver SEDES_APROBADAS)
+                "rapafutbol": os.path.join("m318", "web", "sede_rapafutbol.png"),
+                "paredamarilla": os.path.join("m318", "web", "sede_paredamarilla.png")}
 SEDE_MAX_W = 1280
 SEDES_NEUTRALES = {"sakuradojo"}   # sin local a propósito (ver auditar_sedes)
 HINCHAS_POR_MUNECO = 2   # lo que dice la web = aforo medido × 2 (ver `sedes.json`)

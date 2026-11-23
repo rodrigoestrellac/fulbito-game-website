@@ -643,6 +643,14 @@ con techo, así que un ángulo fijo entra por la pared en una y por el alero en 
 Los números de cada sede quedan en el log (`acimut · radio del bowl · borde bajo ·
 pendiente · cámara`), así que si una foto sale mal se ve POR QUÉ salió mal.
 
+⚠️ **M318 (23-nov-2026): RAPA FÚTBOL y LA PARED AMARILLA salen del VUELO, no de la órbita.** En el build
+M318 la órbita de `FULBITO_FOTO_SEDE` de las dos sedes nuevas queda ADENTRO de la cancha (no tienen radio en
+`Mundo268.radios`), así que las 16 `orbita_*` son pasto. Las fotos son `vuelo_10` (RAPA) y `vuelo_08` (LA PARED),
+con `FULBITO_HORA=ATARDECER`, copiadas a `game-unity/captures/m318/web/` y cableadas en `SEDE_FOTO_DE`.
+Y ojo con correr `build_assets.py` entero: **re-encodea los `.webp` de las otras 18 sedes** desde las `_web`
+que dejó el editor, sin que nadie las haya mirado. Se revierten (`git checkout -- assets/sedes/<slug>.webp`)
+hasta que Rodrigo las apruebe; MARACUYÁ con la costanera de M318 queda con su foto vieja por lo mismo.
+
 ### El entorno: que no floten (`PocEstadios.RehacerEntornos`)
 
 Rodrigo, mismo día: *"A la Catedral, el Municipal y al Coliseo les falta armarle los
