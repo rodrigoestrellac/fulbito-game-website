@@ -1668,3 +1668,34 @@ code {
 .pelotas__tira span { font-family: var(--display); font-size: var(--t-micro); letter-spacing: .12em;
                       text-transform: uppercase; color: var(--oro-claro); }
 @media (max-width: 720px) { .pelotas__tira { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s4); } }
+
+/* ── EL TRÁILER (27-nov-2026): imagen + play; el iframe entra al tocar ───── */
+.seccion--trailer { padding-bottom: 0; }
+.trailer {
+  width: min(100% - 40px, var(--ancho)); margin-inline: auto;
+  border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--glass-borde);
+  aspect-ratio: 16 / 9; background: #000;
+}
+.trailer iframe { width: 100%; height: 100%; border: 0; display: block; }
+.trailer__play { all: unset; position: relative; display: block; width: 100%; height: 100%; cursor: pointer; }
+.trailer__play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease), filter .3s; }
+.trailer__play:hover img { transform: scale(1.02); filter: brightness(1.08); }
+.trailer__play:focus-visible { outline: 3px solid var(--oro); outline-offset: -3px; }
+.trailer__boton {
+  position: absolute; left: 50%; top: 50%; width: clamp(64px, 9vw, 104px); aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--oro); box-shadow: 0 10px 40px rgba(0,0,0,.55);
+  transition: transform .25s var(--ease), background .25s;
+}
+.trailer__boton::after {
+  content: ''; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 14px 0 14px 24px;
+  border-color: transparent transparent transparent var(--noche);
+}
+.trailer__play:hover .trailer__boton { transform: translate(-50%, -50%) scale(1.08); background: var(--oro-claro); }
+.trailer__dura {
+  position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 6px;
+  background: rgba(7,14,8,.8); color: var(--cal); font-family: var(--display);
+  font-size: var(--t-micro); letter-spacing: .14em; text-transform: uppercase;
+}
+.hero__trailer { display: block; margin-top: 8px; width: fit-content; color: var(--oro-claro); font-weight: 600; }

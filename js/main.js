@@ -350,3 +350,16 @@ function cargarPelota3D() {
 const enCuantoSePueda = window.requestIdleCallback || ((fn) => setTimeout(fn, 300));
 if (document.readyState === 'complete') enCuantoSePueda(cargarPelota3D);
 else window.addEventListener('load', () => enCuantoSePueda(cargarPelota3D), { once: true });
+
+/* ── EL TRÁILER: el iframe de YouTube entra recién al tocar play ─────────── */
+document.querySelectorAll('.trailer__play[data-yt]').forEach((b) => {
+  b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.title = 'Tráiler de Fulbito: The Beautiful Game';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+    if (window.gtag) gtag('event', 'trailer_play');
+  }, { once: true });
+});
