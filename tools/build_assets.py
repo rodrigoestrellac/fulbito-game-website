@@ -276,9 +276,8 @@ def roster_del_juego():
             nombres.setdefault(i, n)
     out, sin_aprobar, choques = [], [], []
     for i in ids:
-        if i not in APROBADOS:
-            sin_aprobar.append(i)
-            continue
+        # 3-dic-2026: sin álbum (26-oct) no se publica ningún retrato, así que entran TODOS: de acá salen los
+        # nombres de la pizarra. `APROBADOS` queda por si vuelve el álbum.
         nombre = nombres.get(i, i.upper())
         slug = slug_de(nombre)
         congelado = SLUGS_CONGELADOS.get(i)
@@ -547,6 +546,8 @@ SEDES_APROBADAS = {
     # con tensores y la ciudad; lo legible, el marcador y LA BANDA / FULBITO / AGUANTE / VAMOS. Nombres
     # inventados, sin sponsors ni estadio real.
     "rapafutbol", "paredamarilla",
+    # 3-dic-2026 — M333: carteles nuestros y nombres inventados, sin sponsors ni estadio real
+    "merseyroad", "boccavesuvio", "intipampa", "totaalarena",
 }
 # de qué toma cada sede su foto.
 # ⚠️ `_web` Y NO `_aerea` (25-ago-2026). Las `_tv` y `_aerea_cruce` están
@@ -594,6 +595,10 @@ SEDE_FOTO_DE = {"lunarpark": os.path.join("m302_lunar", "general.png"),
                 # 23-nov-2026 — M318: el vuelo de la entrada del build (ver SEDES_APROBADAS)
                 "rapafutbol": os.path.join("m318", "web", "sede_rapafutbol.png"),
                 "paredamarilla": os.path.join("m318", "web", "sede_paredamarilla.png")}
+# 3-dic-2026 — M333: de NOCHE (de día las que se lucen al sol: caballo, carguero, faraones, intipampa, maracuyá, kukulkán, totaal, valhalla), órbita del build (`logs/m332b/fotos.sh`), miradas una por una. Las seis que no están acá
+# (lámpara, sakura, hundida, lunar, rapa, pared) se quedan con la foto anterior: se lucen más con su luz.
+SEDE_FOTO_DE.update({s: os.path.join("m333_sedes", "web", s + ".png") for s in (
+    "coliseo", "municipal", "stadioitaliano", "oldroad", "bodegonxeneize", "elmonumento", "maracuya", "coliseogalactico", "campcatala", "fossabiscione", "arenaeterna", "parcdefer", "royalarch", "elcarguero", "ultimopiso", "arenacaballo", "templokukulkan", "merseyroad", "boccavesuvio", "intipampa", "totaalarena", "arenafaraones", "elvalhalla")})
 SEDE_MAX_W = 1280
 SEDES_NEUTRALES = {"sakuradojo"}   # sin local a propósito (ver auditar_sedes)
 HINCHAS_POR_MUNECO = 2   # lo que dice la web = aforo medido × 2 (ver `sedes.json`)
@@ -645,6 +650,13 @@ ESCUDOS_APROBADOS = {
     # del club real. Mismo criterio que `boke` y `millonetas`: colores de la
     # camiseta si, marca no.
     "furia", "colchoneros",
+    # 3-dic-2026 — los TREINTA Y DOS de M320-M330, mirados en hoja a 225 px: ninguno lleva texto, números ni
+    # monograma, y cada uno dibuja el apodo (el burro, el arpa, la locomotora, la llave y el martillo, el búho,
+    # la cabra, el barril, el portón, el timón, el submarino). Colores de la camiseta sí, escudo real no.
+    "jaquemate", "ciuccio", "guarani", "bolso", "carboneros", "barrioobrero", "caciques", "chuncho", "verdolaga",
+    "ballet", "realinca", "mitimundo", "aguilas", "tapatio", "bodeguero", "lepra", "lobodelparque", "franja",
+    "fortin", "loboplateado", "timao", "cremas", "albos", "aguilasluz", "dragones", "rocher", "bhoys", "cimbom",
+    "leonesvascos", "legioen", "submarino", "aquilotti",
     # 31-ago-2026 — `loba` (M229). Mirado con zoom: un LOBO dorado de perfil,
     # parado y aullando, sobre escudo porpora con borde y banda de oro. Sin
     # texto, sin numeros y sin monograma.
@@ -741,18 +753,28 @@ def equipos_del_juego():
                                  re.S).group(1))
     liga_de = re.findall(r"Liga(Clubes|Selecciones|Combinados|TuEquipo)",   # M299: la 4.ª liga (FULBITO FC y MI GRUPO)
                          re.search(r"LigaDe\s*=\s*\{(.*?)\};", txt, re.S).group(1))
-    orden = {"Clubes": 0, "Selecciones": 1, "Combinados": 2, "TuEquipo": 3}
+    # M333: los clubes van en LATINOAMÉRICA o EUROPA según su país (`PaisDe` + `PaisesLatam` de CopaFormatos330.cs)
+    orden = {"Latam": 0, "Europa": 1, "Selecciones": 2, "Combinados": 3, "TuEquipo": 4}
+    paises = re.findall(r'"([A-Z]{0,2})"', re.sub(r"//[^\n]*", "", re.search(
+        r"PaisDe\s*=\s*\{(.*?)\};", txt, re.S).group(1)))
+    with open(os.path.join(os.path.dirname(EQUIPOS_CS), "CopaFormatos330.cs"), encoding="utf-8") as f:
+        latam = set(re.findall(r'"([A-Z]{2})"', re.search(r"PaisesLatam\s*=\s*\{(.*?)\};", f.read(), re.S).group(1)))
+    orden_pais = re.findall(r'"([A-Z]{2})"', re.search(r"PaisOrden\s*=\s*\{(.*?)\};", txt, re.S).group(1))
     escudos = re.findall(r'"([a-z0-9_]+)"',
                          re.search(r"EscudoId\s*=\s*\{(.*?)\};", txt,
                                    re.S).group(1))
     abrevs = re.findall(r'"([A-Z0-9]{2,3})"',
                         re.search(r"AbrevId\s*=\s*\{(.*?)\};", txt,
                                   re.S).group(1))
-    if not (len(equipos) == len(escudos) == len(abrevs) == len(liga_de)):
+    if not (len(equipos) == len(escudos) == len(abrevs) == len(liga_de) == len(paises)):
         print("!! equipos.json ROTO — catálogo %d / escudos %d / abrevs %d / ligas %d"
               % (len(equipos), len(escudos), len(abrevs), len(liga_de)))
         sys.exit(1)
-    for eq, esc, ab, lg in zip(equipos, escudos, abrevs, liga_de):
+    for eq, esc, ab, lg, pais in zip(equipos, escudos, abrevs, liga_de, paises):
+        if lg == "Clubes":
+            lg = "Latam" if pais in latam else "Europa"
+        eq["pais"] = pais
+        eq["orden"] = orden_pais.index(pais) if pais in orden_pais else len(orden_pais)
         eq["slug"], eq["abrev"], eq["liga"] = esc, ab, orden[lg]
     # 26-oct-2026 — MI GRUPO (el último del catálogo, `Equipos.Grupo`) NO va en la grilla: es el
     # equipo que cada jugador arma en MI EQUIPO (nombre, escudo, kits, DT, titulares), así que
@@ -866,7 +888,7 @@ def build_equipos_json():
             "ligas": ligas,
             "equipos": [{k: eq[k] for k in
                          ("slug", "nombre", "abrev", "concepto", "form",
-                          "gk", "ids", "vel", "fue", "pre", "def", "liga")}
+                          "gk", "ids", "vel", "fue", "pre", "def", "liga", "orden")}
                         for eq in equipos]}
     with open(out("assets", "equipos", "equipos.json"), "w",
               encoding="utf-8") as f:

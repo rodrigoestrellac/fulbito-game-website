@@ -100,7 +100,8 @@ def miles(n):
 # las otras dos no lo son. Por eso las tres van sobre el MISMO eje —de que se trata cada
 # grupo— y ninguna habla de quien es quien: de club / de pais / por una idea.
 LIGA_QUE = {
-    "EQUIPOS": "de club: cada uno con su escudo, sus colores y su manera de jugar",
+    "LATINOAMÉRICA": "clubes de Argentina, Brasil, Uruguay, Colombia, México, Chile, Paraguay, Perú y Ecuador",
+    "EUROPA": "clubes de España, Alemania, Inglaterra, Italia, Francia, Portugal, Holanda, Turquía y Escocia",
     "SELECCIONES": "de país: la camiseta nacional y el estilo que le va",
     "COMBINADOS FULBITO": "por una idea: los seis zurdos, los que te pegan, los que no paran",
 }
@@ -144,7 +145,8 @@ def bloques_ligas(datos):
     nombres = {j["id"]: j["nombre"] for j in roster()}
     bloques = []
     for i, liga in enumerate(datos["ligas"]):
-        delaliga = [e for e in datos["equipos"] if e["liga"] == i]
+        # por país, como el selector del juego (estable: dentro del país, el orden del catálogo)
+        delaliga = sorted((e for e in datos["equipos"] if e["liga"] == i), key=lambda e: e["orden"])
         if not delaliga:
             sys.exit("!! la liga %r no tiene ni un equipo — en el juego eso rompe el "
                      "selector en silencio, ver Equipos.Validar()" % liga)
